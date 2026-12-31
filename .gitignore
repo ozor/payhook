@@ -1,0 +1,7 @@
+/bin/
+/payhook
+/sendhook
+*.out
+.env
+.idea/
+.vscode/
