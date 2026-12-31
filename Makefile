@@ -1,4 +1,8 @@
-DB_URL ?= postgres://payhook:payhook@localhost:5432/payhook?sslmode=disable
+# Host port for the Docker PostgreSQL. 5433, not 5432, so it does not clash
+# with a local PostgreSQL. Override: make db-up DB_PORT=55432
+DB_PORT ?= 5433
+DB_URL  ?= postgres://payhook:payhook@localhost:$(DB_PORT)/payhook?sslmode=disable
+export PAYHOOK_DB_PORT := $(DB_PORT)
 
 .PHONY: db-up db-down test test-integration run up vet
 

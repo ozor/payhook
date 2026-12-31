@@ -6,7 +6,8 @@ services:
       POSTGRES_PASSWORD: payhook
       POSTGRES_DB: payhook
     ports:
-      - "5432:5432"
+      # host:container — the host port comes from PAYHOOK_DB_PORT (the Makefile sets it)
+      - "${PAYHOOK_DB_PORT:-5433}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U payhook -d payhook"]
       interval: 2s
