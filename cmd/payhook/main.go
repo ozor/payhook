@@ -55,9 +55,9 @@ func run(log *slog.Logger) error {
 	}
 
 	api := &httpapi.Handler{
-		Secrets: cfg.Secrets, 
-		Store: st, 
-		Logger: log
+		Secrets: cfg.Secrets,
+		Store:   st,
+		Logger:  log,
 	}
 
 	srv := &http.Server{
