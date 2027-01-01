@@ -2,7 +2,7 @@
 
 A small Go service that receives payment webhooks from a payment provider, stores each event exactly once, and applies it to the payment's state in the background.
 
-It is a learning project: I built it to practise Go on the problems that matter in payment integrations — authenticating requests, surviving duplicate and out-of-order deliveries, and processing work concurrently without losing or double-applying events.
+It is a learning project for practising Go on the problems that matter in payment integrations: authenticating requests, surviving duplicate and out-of-order deliveries, and processing work concurrently without losing or double-applying events.
 
 ## How it works
 
@@ -25,11 +25,11 @@ flowchart LR
 | Decision | Why | Trade-off |
 | --- | --- | --- |
 | Deduplicate with a `UNIQUE (provider, event_id)` constraint and `ON CONFLICT DO NOTHING` | Correct under concurrent duplicate deliveries; "select, then insert" has a race | Relies on the provider sending a stable event id |
-| Answer `200` to duplicates | Providers retry any non-2xx response; a duplicate must stop the retries | — |
+| Answer `200` to duplicates | Providers retry any non-2xx response; a duplicate must stop the retries | - |
 | Store first, process later | The provider gets a fast answer; processing failures never lose the event | Payment state is eventually consistent |
 | PostgreSQL table as the queue | Storing an event and queueing it is one atomic insert, no outbox or broker needed | Polling; a broker (RabbitMQ, Kafka) scales further |
 | Apply each event in one transaction | The event is marked done only if the payment was updated; a crash rolls both back | One event per transaction limits throughput |
-| Verify the signature before parsing JSON | Unauthenticated input is rejected before any work is done | — |
+| Verify the signature before parsing JSON | Unauthenticated input is rejected before any work is done | - |
 
 ## API
 
@@ -77,8 +77,8 @@ The integration tests cover concurrent duplicate deliveries, out-of-order events
 
 | Variable | Default | |
 | --- | --- | --- |
-| `PAYHOOK_DATABASE_URL` | — | required |
-| `PAYHOOK_SECRETS` | — | required, `provider=secret,other=secret2` |
+| `PAYHOOK_DATABASE_URL` | - | required |
+| `PAYHOOK_SECRETS` | - | required, `provider=secret,other=secret2` |
 | `PAYHOOK_ADDR` | `:8080` | |
 | `PAYHOOK_WORKERS` | `4` | |
 | `PAYHOOK_POLL_INTERVAL` | `500ms` | idle wait of a worker |
@@ -92,8 +92,3 @@ The integration tests cover concurrent duplicate deliveries, out-of-order events
 - Secret rotation: accept two secrets per provider during a rollover.
 - Reconciliation: periodically compare payment states with the provider's API, since webhooks can be lost.
 - A migration tool instead of one embedded schema file.
-
-## How this was built
-
-<!-- TODO: make this paragraph true before you publish, then remove this comment. -->
-The scaffolding — HTTP wiring, configuration, Docker files, CI and the test suites — was produced with AI assistance and reviewed by me. The core — signature verification, the payment state machine, idempotent storage, transactional processing with retries, and the worker pool — I implemented myself against those tests.

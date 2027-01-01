@@ -43,6 +43,7 @@ func run(log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+
 	defer db.Close()
 	if err := db.Ping(ctx); err != nil {
 		return err
@@ -53,7 +54,12 @@ func run(log *slog.Logger) error {
 		return err
 	}
 
-	api := &httpapi.Handler{Secrets: cfg.Secrets, Store: st, Logger: log}
+	api := &httpapi.Handler{
+		Secrets: cfg.Secrets, 
+		Store: st, 
+		Logger: log
+	}
+
 	srv := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           api.Routes(),
@@ -69,6 +75,7 @@ func run(log *slog.Logger) error {
 			return worker.Backoff(attempt, cfg.RetryBase, cfg.RetryMax)
 		},
 	}
+
 	workers := &worker.Pool{
 		Processor: worker.ProcessorFunc(func(ctx context.Context) (bool, error) {
 			return st.ProcessNext(ctx, policy)
@@ -82,7 +89,9 @@ func run(log *slog.Logger) error {
 		wg   sync.WaitGroup
 		errs = make(chan error, 2)
 	)
+
 	wg.Add(2)
+
 	go func() {
 		defer wg.Done()
 		if err := workers.Run(ctx); err != nil {
@@ -90,6 +99,7 @@ func run(log *slog.Logger) error {
 			stop()
 		}
 	}()
+
 	go func() {
 		defer wg.Done()
 		log.Info("listening", "addr", cfg.Addr, "workers", cfg.Workers)
@@ -113,5 +123,6 @@ func run(log *slog.Logger) error {
 	// rolled back, so its event stays pending and is processed after restart.
 	wg.Wait()
 	close(errs)
+
 	return <-errs // nil when the channel is empty
 }
