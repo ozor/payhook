@@ -16,7 +16,7 @@ import (
 	"os"
 	"time"
 
-	"payhook/internal/signature"
+	"github.com/ozor/payhook/internal/signature"
 )
 
 func main() {

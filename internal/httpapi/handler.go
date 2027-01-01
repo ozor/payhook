@@ -12,9 +12,9 @@ import (
 	"regexp"
 	"time"
 
-	"payhook/internal/payment"
-	"payhook/internal/signature"
-	"payhook/internal/store"
+	"github.com/ozor/payhook/internal/payment"
+	"github.com/ozor/payhook/internal/signature"
+	"github.com/ozor/payhook/internal/store"
 )
 
 // maxBodyBytes caps the request body; webhook payloads are small.

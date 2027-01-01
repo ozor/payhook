@@ -1,4 +1,4 @@
-module payhook
+module github.com/ozor/payhook
 
 go 1.25.0
 

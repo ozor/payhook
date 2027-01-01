@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"payhook/internal/payment"
-	"payhook/internal/signature"
-	"payhook/internal/store"
+	"github.com/ozor/payhook/internal/payment"
+	"github.com/ozor/payhook/internal/signature"
+	"github.com/ozor/payhook/internal/store"
 )
 
 // fakeStore keeps events in memory and dedupes by (provider, event_id).

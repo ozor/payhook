@@ -15,10 +15,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"payhook/internal/config"
-	"payhook/internal/httpapi"
-	"payhook/internal/store"
-	"payhook/internal/worker"
+	"github.com/ozor/payhook/internal/config"
+	"github.com/ozor/payhook/internal/httpapi"
+	"github.com/ozor/payhook/internal/store"
+	"github.com/ozor/payhook/internal/worker"
 )
 
 func main() {
